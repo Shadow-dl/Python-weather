@@ -25,6 +25,14 @@ def get_weather():
     if 'error' in weather_data:
         return render_template('city-not-found.html')
     
+    # The bug
+    if city in ["aman","boyfriend"]:
+        return render_template("cute-bug.html")
+    
+    # The hot bug
+    if city in ["ananya","Ananya","girlfriend"]:
+        return render_template("hot-bug.html")
+    
     return render_template (
         "weather.html",
         title=weather_data["location"]["name"],
